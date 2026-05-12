@@ -40,5 +40,4 @@ This is a high-speed development project built for the Vibe Coding course. It is
 4.  **Access the app**: Open `http://127.0.0.1:8000` in your browser.
 
 ## [cite_start]Links [cite: 81, 82]
-* **Live Website**: [PASTE_YOUR_RENDER_LINK_HERE]
-* **YouTube Demo**: [PASTE_YOUR_YOUTUBE_LINK_HERE]
+* **Live Website**: https://vibe-chat-x7cc.onrender.com
