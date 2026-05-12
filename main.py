@@ -8,13 +8,13 @@ from pydantic import BaseModel
 from datetime import datetime
 from typing import List, Optional
 
-# --- Настройка Базы Данных ---
+# --- Database Setup ---
 SQLALCHEMY_DATABASE_URL = "sqlite:///./database.db"
 engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
-# --- Модели БД ---
+# --- Database Models ---
 class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True)
@@ -30,7 +30,7 @@ class Message(Base):
 
 Base.metadata.create_all(bind=engine)
 
-# --- Схемы Pydantic ---
+# --- Pydantic Schemas ---
 class UserCreate(BaseModel):
     username: str
 
@@ -54,7 +54,7 @@ class MessageOut(BaseModel):
     class Config:
         from_attributes = True
 
-# --- Приложение FastAPI ---
+# --- FastAPI Application ---
 app = FastAPI(title="Vibe Chat API")
 
 def get_db():
@@ -64,7 +64,7 @@ def get_db():
     finally:
         db.close()
 
-# --- Эндпоинты: Пользователи ---
+# --- Endpoints: Users ---
 @app.post("/users/", response_model=UserOut)
 def register_user(user: UserCreate, db: Session = Depends(get_db)):
     db_user = db.query(User).filter(User.username == user.username).first()
@@ -83,7 +83,7 @@ def list_users(search: Optional[str] = None, db: Session = Depends(get_db)):
         query = query.filter(User.username.contains(search))
     return query.all()
 
-# --- Эндпоинты: Сообщения ---
+# --- Endpoints: Messages ---
 @app.post("/messages/", response_model=MessageOut)
 def send_message(msg: MessageCreate, db: Session = Depends(get_db)):
     new_msg = Message(**msg.model_dump())
@@ -103,7 +103,7 @@ def get_chat_history(user_id: int, peer_id: int, db: Session = Depends(get_db)):
 def search_messages(q: str, db: Session = Depends(get_db)):
     return db.query(Message).filter(Message.content.contains(q)).all()
 
-# Раздача фронтенда (создадим index.html позже)
+# Serve frontend
 @app.get("/", response_class=HTMLResponse)
 def read_root():
     with open("templates/index.html", "r", encoding="utf-8") as f:
