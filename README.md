@@ -41,3 +41,4 @@ This is a high-speed development project built for the Vibe Coding course. It is
 
 ## [cite_start]Links [cite: 81, 82]
 * **Live Website**: https://vibe-chat-x7cc.onrender.com
+* **YouTube Demo**: https://youtu.be/YpVSoegVajk?si=KHi8K90IbT-Mq96t
